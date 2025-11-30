@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinmaya Vidyalaya NTPC Unchahar - Smart Class Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #17a2b8;
+            --cvp-color: #9b59b6;
+            --hpc-color: #e67e22;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: 10px;
+        }
+        
+        .school-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .school-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><polygon points="50,0 100,50 50,100 0,50" fill="white"/></svg>');
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        
+        .class-hero {
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(15px);
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+        
+        .teacher-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--secondary-color);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease;
+            animation: bounceIn 1s ease-out;
+        }
+        
+        .teacher-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(52, 152, 219, 0.6);
+        }
+        
+        .info-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .info-card:hover::before {
+            left: 100%;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 25px 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: countUp 1.5s ease-out;
+        }
+        
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .student-avatar::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff6b6b, #ffe66d, #4ecdc4, #45b7d1, #96ceb4, #ff6b6b);
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .student-avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .monitor-frame {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 3px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .award-badge {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #8b6914;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); }
+            to { box-shadow: 0 4px 25px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .house-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .house-red { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .house-blue { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .house-green { background: linear-gradient(135deg, #27ae60, #229954); }
+        .house-yellow { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        
+        .rating-btn {
+            background: linear-gradient(135deg, var(--success-color), #229954);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+            transition: all 0.3s ease;
+            animation: wiggle 3s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            92% { transform: rotate(2deg); }
+            94% { transform: rotate(-2deg); }
+            96% { transform: rotate(2deg); }
+            98% { transform: rotate(-2deg); }
+        }
+        
+        .rating-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.6);
+        }
+        
+        .iframe-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .iframe-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.6s ease-out;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--secondary-color);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--secondary-color) }
+        }
+    </style>
+</head>
+<body>
+    <!-- School Header -->
+    <div class="school-header">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <img src="https://via.placeholder.com/70x70/ffffff/2c3e50?text=CV" 
+                         alt="School Logo" class="rounded-circle shadow" 
+                         style="border: 3px solid white;">
+                </div>
+                <div class="col">
+                    <h3 class="mb-1 typewriter">Chinmaya Vidyalaya</h3>
+                    <p class="mb-0 opacity-85">NTPC Unchahar - Smart Class Portal</p>
+                </div>
+                <div class="col-auto">
+                    <small id="currentDateTime" class="opacity-85"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading-spinner">
+            <div class="text-center text-white">
+                <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 fs-5">Loading Smart Class Portal...</p>
+                <div class="progress mt-2" style="width: 200px; margin: 0 auto;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Class Hero Section -->
+            <div class="class-hero p-4 mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center">
+                        <img id="teacherPhoto" src="" alt="Class Teacher" 
+                             class="teacher-avatar mb-3">
+                        <div class="mt-2">
+                            <span class="badge bg-success fs-6">
+                                <i class="fas fa-circle me-1"></i>Class Teacher
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h1 id="className" class="text-primary mb-2"></h1>
+                        <h4 id="teacherName" class="text-muted mb-3"></h4>
+                        <div class="row">
+                            <div class="col-sm-4 mb-2">
+                                <strong><i class="fas fa-graduation-cap me-2"></i>Qualification:</strong>
+                                <span id="teacherQualification"></span>
+                            </div>
+                            <div class="col-sm-4 mb-2">
+                                <strong><i class="fas fa-envelope me-2"></i>Email:</strong>
+                                <span id="teacherEmail"></span>
+                            </div>
+                            <div class="col-sm-4 mb-2">
+                                <strong><i class="fas fa-phone me-2"></i>Contact:</strong>
+                                <span id="teacherContact"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mb-4">
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="cvpScore">0</div>
+                        <div class="stat-label">CVP Score</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="hpcScore">0</div>
+                        <div class="stat-label">HPC Score</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="attendancePercent">0%</div>
+                        <div class="stat-label">Attendance</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="houseRank">0</div>
+                        <div class="stat-label">House Rank</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="info-card stat-card">
+                        <div class="stat-number" id="disciplineRating">0</div>
+                        <div class="stat-label">Discipline</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-8">
+                    <!-- Class Monitors -->
+                    <div class="info-card p-4 mb-4 fade-in-up">
+                        <h4 class="card-title mb-4 text-primary">
+                            <i class="fas fa-star me-2"></i>Class Monitors
+                        </h4>
+                        <div class="row text-center" id="classMonitors"></div>
+                    </div>
+
+                    <!-- Awards & Achievements -->
+                    <div class="info-card p-4 mb-4 slide-in-left">
+                        <h4 class="card-title mb-4 text-primary">
+                            <i class="fas fa-trophy me-2"></i>Awards & Achievements
+                        </h4>
+                        <div class="row" id="awardsSection"></div>
+                    </div>
+
+                    <!-- House Wise Students -->
+                    <div class="info-card p-4 mb-4 zoom-in">
+                        <h4 class="card-title mb-4 text-primary">
+                            <i class="fas fa-home me-2"></i>House Wise Distribution
+                        </h4>
+                        <div class="row" id="houseDistribution"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-4">
+                    <!-- Class Discipline Rating -->
+                    <div class="info-card p-4 mb-4 text-center fade-in-up">
+                        <h5 class="card-title mb-3 text-success">
+                            <i class="fas fa-chart-line me-2"></i>Class Discipline Rating
+                        </h5>
+                        <div class="mb-3">
+                            <div class="fs-2 fw-bold text-primary" id="disciplineScore">8.5/10</div>
+                            <div class="text-muted">Current Rating</div>
+                        </div>
+                        <button class="rating-btn" onclick="rateDiscipline()">
+                            <i class="fas fa-star me-2"></i>Rate Class Discipline
+                        </button>
+                    </div>
+
+                    <!-- Student of the Month -->
+                    <div class="info-card p-4 mb-4 slide-in-left">
+                        <h5 class="card-title mb-3 text-warning">
+                            <i class="fas fa-crown me-2"></i>Student of the Month
+                        </h5>
+                        <div class="text-center" id="studentOfMonth"></div>
+                    </div>
+
+                    <!-- Upcoming Birthdays -->
+                    <div class="info-card p-4 mb-4 zoom-in">
+                        <h5 class="card-title mb-3 text-info">
+                            <i class="fas fa-birthday-cake me-2"></i>Upcoming Birthdays
+                        </h5>
+                        <div id="upcomingBirthdays"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrated Iframe Section -->
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="iframe-container">
+                        <div class="card-header bg-info text-white fs-5">
+                            <i class="fas fa-birthday-cake me-2"></i>Birthday Calendar
+                        </div>
+                        <iframe src="https://forms.edunexttechnologies.com/website-service/cvunchahar/birthday/"  
+                                style="min-height: 400px; width: 100%; border: none;" 
+                                title="Birthday Calendar">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="iframe-container">
+                        <div class="card-header bg-warning text-white fs-5">
+                            <i class="fas fa-calendar me-2"></i>School Calendar
+                        </div>
+                        <iframe src="https://forms.edunexttechnologies.com/website-service/cvunchahar/calendar/"  
+                                style="min-height: 400px; width: 100%; border: none;" 
+                                title="School Calendar">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="iframe-container">
+                        <div class="card-header bg-danger text-white fs-5">
+                            <i class="fas fa-bullhorn me-2"></i>Circulars & Notices
+                        </div>
+                        <iframe src="https://forms.edunexttechnologies.com/website-service/cvunchahar/circular/"  
+                                style="min-height: 400px; width: 100%; border: none;" 
+                                title="Circulars & Notices">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="floating-btn">
+        <button class="btn btn-primary rounded-circle shadow" 
+                style="width: 70px; height: 70px; font-size: 1.5rem;" 
+                onclick="refreshData()" title="Refresh Data">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+
+    <script>
+        // Google Sheets Configuration
+        const CONFIG = {
+            GOOGLE_SHEETS: {
+                CLASS_DATA: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/gviz/tq?sheet=class_master',
+                STUDENTS: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/gviz/tq?sheet=students',
+                AWARDS: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/gviz/tq?sheet=awards',
+                ATTENDANCE: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/gviz/tq?sheet=attendance',
+                BIRTHDAYS: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/gviz/tq?sheet=birthdays'
+            },
+            DEFAULT_CLASS: '6A'
+        };
+
+        // Sample Google Sheets Structure:
+        /*
+        Sheet: class_master
+        class_id | class_name | class_teacher | teacher_photo | teacher_qualification | 
+        teacher_email | teacher_contact | total_students | cvp_score | hpc_score | 
+        attendance_percent | house_rank | discipline_rating
+
+        Sheet: students
+        class_id | student_id | student_name | student_photo | house | role | 
+        is_monitor | cvp_marks | hpc_marks
+
+        Sheet: awards
+        class_id | award_type | student_name | student_photo | achievement | month
+
+        Sheet: attendance
+        class_id | month | attendance_percent | trend
+
+        Sheet: birthdays
+        class_id | student_name | birth_date | house
+        */
+
+        class SmartClassPortal {
+            constructor() {
+                this.currentClassId = this.getClassId();
+                this.data = {
+                    classInfo: null,
+                    students: [],
+                    awards: [],
+                    attendance: [],
+                    birthdays: []
+                };
+            }
+
+            getClassId() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('class') || CONFIG.DEFAULT_CLASS;
+            }
+
+            async initialize() {
+                try {
+                    this.showLoading();
+                    this.updateDateTime();
+                    setInterval(() => this.updateDateTime(), 60000);
+
+                    await this.loadAllData();
+                    this.render();
+                    this.hideLoading();
+
+                    // Add entrance animations
+                    this.animateEntrance();
+                    
+                } catch (error) {
+                    console.error('Initialization failed:', error);
+                    this.showError('Failed to load class information. Please try again.');
+                }
+            }
+
+            async loadAllData() {
+                // In real implementation, fetch from Google Sheets
+                // For demo, using mock data
+                this.data.classInfo = this.getMockClassInfo();
+                this.data.students = this.getMockStudents();
+                this.data.awards = this.getMockAwards();
+                this.data.attendance = this.getMockAttendance();
+                this.data.birthdays = this.getMockBirthdays();
+            }
+
+            getMockClassInfo() {
+                return {
+                    class_name: `Class ${this.currentClassId}`,
+                    class_teacher: 'Mr. Rajesh Sharma',
+                    teacher_photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face',
+                    teacher_qualification: 'M.Sc., B.Ed., M.Phil.',
+                    teacher_email: 'rajesh.sharma@cvunchahar.ac.in',
+                    teacher_contact: '+91-9876543210',
+                    total_students: 42,
+                    cvp_score: 87.5,
+                    hpc_score: 92.3,
+                    attendance_percent: 94.2,
+                    house_rank: 2,
+                    discipline_rating: 8.7
+                };
+            }
+
+            getMockStudents() {
+                return [
+                    { name: 'Aarav Sharma', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face', house: 'Red', role: 'Head Monitor', is_monitor: true },
+                    { name: 'Priya Patel', photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face', house: 'Blue', role: 'Academic Monitor', is_monitor: true },
+                    { name: 'Rohan Singh', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face', house: 'Green', role: 'Discipline Monitor', is_monitor: true },
+                    { name: 'Ananya Gupta', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face', house: 'Yellow', role: 'Cultural Monitor', is_monitor: true },
+                    { name: 'Vikram Mehta', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face', house: 'Red', role: 'Student', is_monitor: false }
+                ];
+            }
+
+            getMockAwards() {
+                return [
+                    { type: 'student_of_month', name: 'Aarav Sharma', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face', achievement: 'Excellent Academic Performance', month: 'January 2024' },
+                    { type: 'best_book_reader', name: 'Priya Patel', photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face', achievement: 'Read 25 Books this Month', month: 'January 2024' },
+                    { type: 'star_of_month', name: 'Rohan Singh', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face', achievement: 'Outstanding Sports Achievement', month: 'January 2024' }
+                ];
+            }
+
+            getMockAttendance() {
+                return [
+                    { month: 'Jan', percent: 94 },
+                    { month: 'Feb', percent: 92 },
+                    { month: 'Mar', percent: 96 },
+                    { month: 'Apr', percent: 95 },
+                    { month: 'May', percent: 93 },
+                    { month: 'Jun', percent: 94 }
+                ];
+            }
+
+            getMockBirthdays() {
+                return [
+                    { name: 'Aarav Sharma', date: '2024-01-20', house: 'Red' },
+                    { name: 'Neha Verma', date: '2024-01-25', house: 'Blue' },
+                    { name: 'Rohan Singh', date: '2024-02-05', house: 'Green' }
+                ];
+            }
+
+            render() {
+                this.renderClassInfo();
+                this.renderMonitors();
+                this.renderAwards();
+                this.renderHouseDistribution();
+                this.renderStudentOfMonth();
+                this.renderBirthdays();
+                this.renderStats();
+            }
+
+            renderClassInfo() {
+                const info = this.data.classInfo;
+                document.getElementById('className').textContent = info.class_name;
+                document.getElementById('teacherName').textContent = info.class_teacher;
+                document.getElementById('teacherPhoto').src = info.teacher_photo;
+                document.getElementById('teacherQualification').textContent = info.teacher_qualification;
+                document.getElementById('teacherEmail').textContent = info.teacher_email;
+                document.getElementById('teacherContact').textContent = info.teacher_contact;
+            }
+
+            renderMonitors() {
+                const monitors = this.data.students.filter(s => s.is_monitor);
+                const container = document.getElementById('classMonitors');
+                
+                container.innerHTML = monitors.map(monitor => `
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="monitor-frame">
+                            <div class="bg-white rounded-3 p-2 text-center">
+                                <img src="${monitor.photo}" 
+                                     alt="${monitor.name}" 
+                                     class="student-avatar mb-2">
+                                <h6 class="mb-1 fw-bold">${monitor.name}</h6>
+                                <small class="text-muted d-block">${monitor.role}</small>
+                                <span class="house-badge house-${monitor.house.toLowerCase()}">
+                                    ${monitor.house} House
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderAwards() {
+                const container = document.getElementById('awardsSection');
+                
+                container.innerHTML = this.data.awards.map(award => `
+                    <div class="col-md-4 mb-3">
+                        <div class="info-card p-3 text-center h-100">
+                            <div class="award-badge mb-3">
+                                ${award.type.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+                            </div>
+                            <img src="${award.photo}" 
+                                 alt="${award.name}" 
+                                 class="student-avatar mb-3"
+                                 style="width: 100px; height: 100px;">
+                            <h6 class="fw-bold mb-1">${award.name}</h6>
+                            <p class="text-muted small mb-2">${award.achievement}</p>
+                            <small class="text-primary fw-bold">${award.month}</small>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderHouseDistribution() {
+                const houses = {
+                    'Red': this.data.students.filter(s => s.house === 'Red').length,
+                    'Blue': this.data.students.filter(s => s.house === 'Blue').length,
+                    'Green': this.data.students.filter(s => s.house === 'Green').length,
+                    'Yellow': this.data.students.filter(s => s.house === 'Yellow').length
+                };
+
+                const container = document.getElementById('houseDistribution');
+                container.innerHTML = Object.entries(houses).map(([house, count]) => `
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center p-3 rounded-3 house-${house.toLowerCase()}">
+                            <div class="house-badge me-3">${house}</div>
+                            <div class="text-white">
+                                <div class="fs-4 fw-bold">${count}</div>
+                                <small>Students</small>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderStudentOfMonth() {
+                const student = this.data.awards.find(a => a.type === 'student_of_month');
+                const container = document.getElementById('studentOfMonth');
+                
+                if (student) {
+                    container.innerHTML = `
+                        <div class="text-center">
+                            <div class="monitor-frame mb-3">
+                                <img src="${student.photo}" 
+                                     alt="${student.name}" 
+                                     class="student-avatar"
+                                     style="width: 120px; height: 120px;">
+                            </div>
+                            <h5 class="fw-bold text-warning">${student.name}</h5>
+                            <p class="text-muted">${student.achievement}</p>
+                            <div class="award-badge">${student.month}</div>
+                        </div>
+                    `;
+                }
+            }
+
+            renderBirthdays() {
+                const container = document.getElementById('upcomingBirthdays');
+                container.innerHTML = this.data.birthdays.map(bday => `
+                    <div class="d-flex align-items-center mb-2 p-2 bg-light rounded-3">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-birthday-cake text-danger fs-5"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="fw-bold">${bday.name}</div>
+                            <small class="text-muted">${new Date(bday.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</small>
+                        </div>
+                        <span class="house-badge house-${bday.house.toLowerCase()}">
+                            ${bday.house}
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            renderStats() {
+                const info = this.data.classInfo;
+                document.getElementById('totalStudents').textContent = info.total_students;
+                document.getElementById('cvpScore').textContent = info.cvp_score;
+                document.getElementById('hpcScore').textContent = info.hpc_score;
+                document.getElementById('attendancePercent').textContent = info.attendance_percent + '%';
+                document.getElementById('houseRank').textContent = '#' + info.house_rank;
+                document.getElementById('disciplineRating').textContent = info.discipline_rating;
+                document.getElementById('disciplineScore').textContent = info.discipline_rating + '/10';
+            }
+
+            animateEntrance() {
+                const elements = document.querySelectorAll('.info-card');
+                elements.forEach((element, index) => {
+                    element.style.animationDelay = `${index * 0.1}s`;
+                });
+            }
+
+            updateDateTime() {
+                const now = new Date();
+                document.getElementById('currentDateTime').textContent = 
+                    now.toLocaleDateString('en-IN', { 
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+            }
+
+            showLoading() {
+                document.getElementById('loading').style.display = 'flex';
+                document.getElementById('mainContent').style.display = 'none';
+            }
+
+            hideLoading() {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            }
+
+            showError(message) {
+                const loadingDiv = document.getElementById('loading');
+                loadingDiv.innerHTML = `
+                    <div class="alert alert-danger text-center animate__animated animate__shakeX">
+                        <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                        <h4>Connection Error</h4>
+                        <p>${message}</p>
+                        <button class="btn btn-primary mt-2" onclick="location.reload()">
+                            <i class="fas fa-redo me-2"></i>Reload Page
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Global functions
+        function rateDiscipline() {
+            // Will integrate Google Form later
+            alert('Discipline rating feature will be integrated with Google Forms soon!');
+        }
+
+        function refreshData() {
+            const app = new SmartClassPortal();
+            app.initialize();
+            
+            const btn = event.target.closest('button');
+            const icon = btn.querySelector('i');
+            icon.className = 'fas fa-check';
+            setTimeout(() => {
+                icon.className = 'fas fa-sync-alt';
+            }, 1000);
+        }
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            const app = new SmartClassPortal();
+            app.initialize();
+        });
+    </script>
+</body>
+</html>
